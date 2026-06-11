@@ -1,0 +1,6 @@
+interface:
+  display_name: "短剧视频提示词美化"
+  short_description: "把短剧分镜提示词重写成稳定可生成的视频提示词。"
+  default_prompt: "Use $video-prompt-polish to polish this Seedance 2.0 short-drama video prompt using the episode script context."
+policy:
+  allow_implicit_invocation: true
