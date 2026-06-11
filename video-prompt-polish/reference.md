@@ -1,5 +1,17 @@
 # Seedance 2.0 短剧视频提示词写法参考
 
+## 内部部署密钥原则
+
+不要把真实 API Key 写进 `SKILL.md`、`reference.md`、`examples.md` 或 GitHub 仓库。Skill 只负责提示词美化规则，模型与密钥由 OpenClaw 后台、环境变量、Secret Manager 或公司服务端代理注入。
+
+推荐流程：
+
+1. 管理员在私有 OpenClaw 部署中配置模型供应商、模型名、Base URL 和 API Key。
+2. 员工只调用 Skill，不接触真实 API Key。
+3. 如需替换模型或额度账号，只改服务端配置，不改 Skill 文件。
+
+可参考仓库根目录 `.env.example`，复制为私有 `.env` 后填写真实值；`.env` 已被 `.gitignore` 排除，不应提交。
+
 ## 核心写法
 
 短剧视频提示词要让模型知道五件事：
